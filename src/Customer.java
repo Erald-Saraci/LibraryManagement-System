@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Date;
 import java.util.UUID;
+import java.util.Locale;
 
 public class Customer extends User {
     private String customerID;
@@ -111,7 +112,7 @@ public class Customer extends User {
                 updateStmt.executeUpdate();
             }
 
-            String borrowID = "BOR-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+            String borrowID = "BOR-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase(Locale.ROOT);
             try (PreparedStatement insertStmt = conn.prepareStatement(
                     "INSERT INTO borrowed (BorrowID, CID, BorrowDate, ReturnDate, ISBN) VALUES (?, ?, ?, ?, ?)")) {
                 insertStmt.setString(1, borrowID);
@@ -245,7 +246,7 @@ public class Customer extends User {
                 }
             }
 
-            String reservationID = "RES-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+            String reservationID = "RES-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase(Locale.ROOT);
             try (PreparedStatement insertStmt = conn.prepareStatement(
                     "INSERT INTO reservations (ReservationID, CID, ISBN, ReservedDate, Status) VALUES (?, ?, ?, ?, 'Pending')")) {
                 insertStmt.setString(1, reservationID);
