@@ -11,7 +11,7 @@ import java.util.Locale;
 
 public class Customer extends User {
     private String customerID;
-    private String MembershipID;
+    private String membershipID;
     private String membershipType;
     private int maxBooks;
 
@@ -20,7 +20,7 @@ public class Customer extends User {
     public Customer(String userName, String hashedpass, String email, String phoneNumber, String customerID, String MembershipID, String membershipType, String role) {
         super(userName, hashedpass, email, phoneNumber);
         this.customerID = customerID;
-        this.MembershipID = MembershipID;
+        this.membershipID = MembershipID;
         this.membershipType = membershipType;
         this.role = role;
         this.maxBooks = membershipType.equalsIgnoreCase("Premium") ? 5 : 2;
@@ -28,7 +28,7 @@ public class Customer extends User {
 
     //Getters-------------------
     public String getCustomerID() { return customerID; }
-    public String getMembershipID() { return MembershipID; }
+    public String getMembershipID() { return membershipID; }
 
     //Setters-------------------
     public void setCustomerID(String customerID) { this.customerID = customerID; }
@@ -422,6 +422,6 @@ public class Customer extends User {
 
     @Override
     public String toString() {
-        return super.toString() + "," + " Customer ID: " + customerID + "," + "Membership ID: " + MembershipID + "," + "Membership Type: " + membershipType + "," + "Status: " + role;
+        return super.toString() + "," + " Customer ID: " + customerID + "," + "Membership ID: " + membershipID + "," + "Membership Type: " + membershipType + "," + "Status: " + role;
     }
 }
