@@ -112,7 +112,7 @@ class RequestExtensionTest {
         when(reservations.getInt(1)).thenReturn(count);
     }
 
-    /** Runs the method with the fake database and returns what it printed. */
+
     private String requestExtension() {
         PrintStream realOutput = System.out;
         ByteArrayOutputStream printed = new ByteArrayOutputStream();
