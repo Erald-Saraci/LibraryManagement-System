@@ -13,6 +13,7 @@ import java.sql.SQLException;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Optional;
@@ -1002,6 +1003,9 @@ public class GUI extends Application {
 
                             }
                             break;
+                        default:
+                            System.out.println("Error: Unknown field.");
+                            break;
                     }
                 } catch (NumberFormatException e) {
                     System.out.println("Error: Invalid number format for Year.");
@@ -1110,12 +1114,12 @@ public class GUI extends Application {
 
             @Override
             public void write(byte[] b, int off, int len) throws IOException {
-                appendText(new String(b, off, len));
+                appendText(new String(b, off, len, StandardCharsets.UTF_8));
             }
             private void appendText(String text) {
                 Platform.runLater(() -> consoleOutput.appendText(text));
             }
         };
-        System.setOut(new PrintStream(out, true));
+        System.setOut(new PrintStream(out, true, StandardCharsets.UTF_8));
     }
 }
