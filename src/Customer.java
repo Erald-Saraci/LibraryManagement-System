@@ -30,6 +30,13 @@ public class Customer extends User {
     public String getCustomerID() { return customerID; }
     public String getMembershipID() { return membershipID; }
 
+    //Validation----------------
+    public static final int MAX_LOAN_DAYS = 30;
+
+    public static boolean isValidLoanDays(int days) {
+        return days >= 1 && days <= MAX_LOAN_DAYS;
+    }
+
     //Setters-------------------
     public void setCustomerID(String customerID) { this.customerID = customerID; }
 

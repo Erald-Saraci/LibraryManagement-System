@@ -575,9 +575,9 @@ public class GUI extends Application {
 
                     int days = Integer.parseInt(t3.getText());
 
-                    if (days <= 0) {
+                    if (!Customer.isValidLoanDays(days)) {
 
-                        System.out.println("Error: Days must be greater than 0.");
+                        System.out.println("Error: Days must be between 1 and " + Customer.MAX_LOAN_DAYS + ".");
                         return;
                     }
                     ((Customer)Main.currentUser).borrowBook(t1.getText(), t2.getText(), LocalDate.now(), days);
