@@ -131,10 +131,10 @@ public class ConsoleUI {
 
                         try(Connection conn = DatabaseConnector.getConnection()){
                             if(logInChoice==1){
-                                LogIn.LogInCustomer(conn, userName, password);
+                                LogIn.logInCustomer(conn, userName, password);
                             }
                             else{
-                                LogIn.LogInAdmin(conn, userName,password);
+                                LogIn.logInAdmin(conn, userName,password);
                             }
                         } catch (SQLException e) {
                             System.out.println("Login failed: " + e.getMessage());
@@ -268,7 +268,7 @@ public class ConsoleUI {
 
                     //LogOut-------------------
                     if (Main.currentUser != null) {
-                        LogIn.LogOut();
+                        LogIn.logOut();
                         System.out.println("Logged out successfully.");
                     }
                     break;
