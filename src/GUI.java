@@ -524,7 +524,7 @@ public class GUI extends Application {
                 try {
 
                     int year = Integer.parseInt(t5.getText());
-                    if (year < 0 || year > 3000) {
+                    if (!Book.isValidPublicationYear(year)) {
 
                         System.out.println("Error: Invalid Year.");
 
