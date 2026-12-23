@@ -143,30 +143,10 @@ public class GUI extends Application {
 
         regBtn.setOnAction(e -> {
 
-            if (regUser.getText().trim().isEmpty() || regPass.getText().trim().isEmpty()) {
-
-                showAlert("Error", "Username and Password are required.");
-
-                return;
-
-            }
-            if(regPass.getText().length()<8 || !regPass.getText().matches(".*[A-Z].*") || !regPass.getText().matches(".*[a-z].*")  || !regPass.getText().matches(".*[0-9].*") || !regPass.getText().matches(".*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?].*")){
-
-                showAlert("Error", "Password must be 8 characters long and contain at least an uppercase letter, lowercase letter, 1 special character and at least 1 number.");
-
-                return;
-            }
-
-            if (!regEmail.getText().contains("@") || !regEmail.getText().contains(".")) {
-
-                showAlert("Error", "Invalid Email Address.");
-
-                return;
-            }
-            if (!regPhone.getText().matches("\\d+")) {
-
-                showAlert("Error", "Phone number must contain digits only.");
-
+            String error = UserRegistration.validateRegistration(
+                    regUser.getText(), regPass.getText(), regEmail.getText(), regPhone.getText());
+            if (error != null) {
+                showAlert("Error", error);
                 return;
             }
 
@@ -746,11 +726,7 @@ public class GUI extends Application {
 
                     return;
                 }
-                if (newPass.getText().length() < 8 ||
-                        !newPass.getText().matches(".*[A-Z].*") ||
-                        !newPass.getText().matches(".*[a-z].*") ||
-                        !newPass.getText().matches(".*[0-9].*") ||
-                        !newPass.getText().matches(".*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?].*")) {
+                if (!UserRegistration.isStrongPassword(newPass.getText())) {
 
                     System.out.println("Error: Password must be 8+ characters with uppercase, lowercase, number and special character.");
 
