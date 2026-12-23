@@ -96,9 +96,9 @@ public class GUI extends Application {
 
             boolean loginSuccess;
             if (roleBox.getValue().equals("Customer")) {
-                loginSuccess = LogIn.LogInCustomer(conn, u, p);
+                loginSuccess = LogIn.logInCustomer(conn, u, p);
             } else {
-                loginSuccess = LogIn.LogInAdmin(conn, u, p);
+                loginSuccess = LogIn.logInAdmin(conn, u, p);
             }
 
             if (loginSuccess && Main.currentUser != null) {
@@ -454,7 +454,7 @@ public class GUI extends Application {
 
         btnLogout.setOnAction(e -> {
 
-            LogIn.LogOut();
+            LogIn.logOut();
 
             consoleOutput.clear();
 

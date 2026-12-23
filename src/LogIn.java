@@ -10,7 +10,7 @@ public class LogIn {
 
     //LogIn method---------------
 
-    public static boolean LogInCustomer(Connection conn, String userName, String password) {
+    public static boolean logInCustomer(Connection conn, String userName, String password) {
 
         String sql = "SELECT u.Username, u.Password, u.Email, u.PhoneNumber, u.Role, " +
                 "c.CID, c.MembershipID, " +
@@ -73,7 +73,7 @@ public class LogIn {
 
 
 
-    public static boolean LogInAdmin(Connection conn,String userName, String password) {
+    public static boolean logInAdmin(Connection conn,String userName, String password) {
 
         String sql = "SELECT u.Username, u.Password, u.Email, u.PhoneNumber, u.Role, a.AID " +
                 "FROM user u " +
@@ -121,7 +121,7 @@ public class LogIn {
 
     //Log Out method---------------
 
-    public static void LogOut(){
+    public static void logOut(){
         Main.currentUser = null;
     }
 }
