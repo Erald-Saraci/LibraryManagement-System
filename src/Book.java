@@ -17,6 +17,14 @@ public class Book{
         this.available = available;
     }
 
+    //Validation----------------
+    public static final int MIN_YEAR = 0;
+    public static final int MAX_YEAR = 3000;
+
+    public static boolean isValidPublicationYear(int year){
+        return year >= MIN_YEAR && year <= MAX_YEAR;
+    }
+
     //Getters-------------------
     public String getTitle(){
         return title;
