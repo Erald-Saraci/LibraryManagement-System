@@ -11,6 +11,31 @@ public class UserRegistration {
     public UserRegistration() {
     }
 
+    static boolean isStrongPassword(String password) {
+        return password.length() >= 8
+                && password.matches(".*[A-Z].*")
+                && password.matches(".*[a-z].*")
+                && password.matches(".*[0-9].*")
+                && password.matches(".*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?].*");
+    }
+
+    /** Returns the error message to show, or null when everything is valid. */
+    static String validateRegistration(String userName, String password, String email, String phoneNumber) {
+        if (userName.trim().isEmpty() || password.trim().isEmpty()) {
+            return "Username and Password are required.";
+        }
+        if (!isStrongPassword(password)) {
+            return "Password must be 8 characters long and contain at least an uppercase letter, lowercase letter, 1 special character and at least 1 number.";
+        }
+        if (!email.contains("@") || !email.contains(".")) {
+            return "Invalid Email Address.";
+        }
+        if (!phoneNumber.matches("\\d+")) {
+            return "Phone number must contain digits only.";
+        }
+        return null;
+    }
+
 
     public boolean registerCustomer(String userName, String password, String email, String phoneNumber, String membershipType) {
 

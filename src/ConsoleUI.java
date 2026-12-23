@@ -621,11 +621,7 @@ public class ConsoleUI {
                     String oldPassword = sc.nextLine();
                     System.out.println("Enter New Password: ");
                     String newPassword = sc.nextLine();
-                    if (newPassword.length() < 8 ||
-                            !newPassword.matches(".*[A-Z].*") ||
-                            !newPassword.matches(".*[a-z].*") ||
-                            !newPassword.matches(".*[0-9].*") ||
-                            !newPassword.matches(".*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?].*")) {
+                    if (!UserRegistration.isStrongPassword(newPassword)) {
                         System.out.println("Error: Password must be 8+ characters with uppercase, lowercase, number and special character.");
                         break;
                     }
