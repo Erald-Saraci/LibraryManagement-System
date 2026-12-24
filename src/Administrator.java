@@ -4,6 +4,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Date;
+import java.util.Locale;
 import java.util.UUID;
 
 public class Administrator extends User {
@@ -211,7 +212,7 @@ public class Administrator extends User {
             }
 
 
-            String invoiceID = "INV-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+            String invoiceID = "INV-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase(Locale.ROOT);
             String issuerName = (Main.currentUser != null) ? Main.currentUser.getUserName() : "Unknown";
 
             if (!(Main.currentUser instanceof Administrator)) {

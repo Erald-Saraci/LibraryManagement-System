@@ -1,3 +1,4 @@
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.time.LocalDate;
 import java.util.Scanner;
@@ -8,20 +9,20 @@ import java.sql.SQLException;
 
 public class ConsoleUI {
 
-    public void ConsoleUi() {
+    public void run() {
 
-        Scanner sc = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in, StandardCharsets.UTF_8);
         UserRegistration user = new UserRegistration();
         Library library = new Library();
 
 
         //    Menu ----------------------
 
-        System.out.println("1. Register.\n" +
-                "2. Log In");
         int choice1;
 
         while(Main.currentUser == null) {
+            System.out.println("1. Register.\n" +
+                    "2. Log In");
             try {
                 choice1 = Integer.parseInt(sc.nextLine());
             } catch (NumberFormatException e) {
@@ -106,9 +107,12 @@ public class ConsoleUI {
 
                             break;
 
+                        default:
+                            System.out.println("Invalid choice!");
+                            break;
                     }
 
-
+                    break;
                 }
 
                 case 2: {
@@ -401,40 +405,35 @@ public class ConsoleUI {
                     }
                     switch (uChoice) {
                         case 1: {
-                            Administrator admin = (Administrator) Main.currentUser;
                             System.out.println("Enter new Book Title: ");
                             String newTitle = sc.nextLine();
-                            admin.updateBookTitle(bookTitle, bookAuthor, newTitle);
+                            Administrator.updateBookTitle(bookTitle, bookAuthor, newTitle);
                             break;
                         }
                         case 2: {
-                            Administrator admin = (Administrator) Main.currentUser;
                             System.out.println("Enter new Book Author: ");
                             String newAuthor = sc.nextLine();
-                            admin.updateBookAuthor(bookTitle, bookAuthor, newAuthor);
+                            Administrator.updateBookAuthor(bookTitle, bookAuthor, newAuthor);
                             break;
                         }
                         case 3: {
-                            Administrator admin = (Administrator) Main.currentUser;
                             System.out.println("Enter new Book Genre: ");
                             String newGenre = sc.nextLine();
-                            admin.updateBookGenre(bookTitle, bookAuthor, newGenre);
+                            Administrator.updateBookGenre(bookTitle, bookAuthor, newGenre);
                             break;
                         }
                         case 4: {
-                            Administrator admin = (Administrator) Main.currentUser;
                             System.out.println("Enter new Book Publication Year: ");
                             int newPublicationYear = sc.nextInt();
                             sc.nextLine();
-                            admin.updateBookYear(bookTitle, bookAuthor, newPublicationYear);
+                            Administrator.updateBookYear(bookTitle, bookAuthor, newPublicationYear);
                             break;
                         }
                         case 5: {
-                            Administrator admin = (Administrator) Main.currentUser;
                             System.out.println("Enter new Book Availability (true/false): ");
                             boolean newAvailability = sc.nextBoolean();
                             sc.nextLine();
-                            admin.updateBookAvailability(bookTitle, bookAuthor, newAvailability);
+                            Administrator.updateBookAvailability(bookTitle, bookAuthor, newAvailability);
                             break;
                         }
                     }
@@ -443,8 +442,7 @@ public class ConsoleUI {
 
                 case 10: {
                     if (Main.currentUser instanceof Administrator) {
-                        Administrator admin = (Administrator) Main.currentUser;
-                        admin.calculateOverdueFines();
+                        Administrator.calculateOverdueFines();
                     } else {
                         System.out.println("Access Denied: Only Administrators can check fines.");
                     }
@@ -574,7 +572,7 @@ public class ConsoleUI {
                     if (amount <= 0) {
                         System.out.println("Error: Amount must be positive.");
                     } else {
-                        ((Administrator) Main.currentUser).generateInvoice(customerName, amount);
+                        Administrator.generateInvoice(customerName, amount);
                     }
                     break;
                 }
