@@ -569,8 +569,8 @@ public class ConsoleUI {
                     System.out.println("Enter Amount: ");
                     double amount = sc.nextDouble();
                     sc.nextLine();
-                    if (amount <= 0) {
-                        System.out.println("Error: Amount must be positive.");
+                    if (!Administrator.isValidInvoiceAmount(amount)) {
+                        System.out.println("Error: Amount must be between 0.01 and 10000.");
                     } else {
                         Administrator.generateInvoice(customerName, amount);
                     }

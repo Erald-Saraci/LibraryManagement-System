@@ -1051,9 +1051,9 @@ public class GUI extends Application {
                 try {
                     double amount = Double.parseDouble(tAmount.getText());
 
-                    if (amount <= 0) {
+                    if (!Administrator.isValidInvoiceAmount(amount)) {
 
-                        System.out.println("Error: Amount must be positive.");
+                        System.out.println("Error: Amount must be between 0.01 and 10000.");
 
                         return;
                     }

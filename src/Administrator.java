@@ -8,6 +8,9 @@ import java.util.Locale;
 import java.util.UUID;
 
 public class Administrator extends User {
+    static final double MIN_INVOICE = 0.01;
+    static final double MAX_INVOICE = 10000;
+
     private String adminID;
 
     public Administrator() {}
@@ -178,6 +181,11 @@ public class Administrator extends User {
         if (!foundOverdue) {
             System.out.println("No books are currently overdue.");
         }
+    }
+
+
+    static boolean isValidInvoiceAmount(double amount) {
+        return amount >= MIN_INVOICE && amount <= MAX_INVOICE;
     }
 
 
